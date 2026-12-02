@@ -1,0 +1,46 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Set version
+        id: version
+        shell: pwsh
+        run: '"version=1.0.${{ github.run_number }}" >> $env:GITHUB_OUTPUT'
+
+      - name: Publish
+        shell: pwsh
+        run: >
+          dotnet publish LinkBudsSpeakerClient.csproj -c Release -r win-x64
+          --self-contained false -p:Version=${{ steps.version.outputs.version }} -o publish
+
+      - name: Package
+        shell: pwsh
+        run: >
+          Compress-Archive -Path publish/*
+          -DestinationPath "LinkBudsSpeaker-win-x64-${{ steps.version.outputs.version }}.zip"
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: v${{ steps.version.outputs.version }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: LinkBudsSpeaker-win-x64-*.zip
