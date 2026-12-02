@@ -5,7 +5,7 @@
 专为 **Sony LinkBuds Speaker（SRS-LS1）** 写的非官方 Windows 客户端。不经过手机 App，直接通过蓝牙
 RFCOMM/SPP 使用索尼第二代耳机协议（v2）控制音箱。
 
-![截图](docs/screenshot.png)
+![截图](docs/screenshot.zh-CN.png)
 
 ## 功能
 

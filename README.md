@@ -5,7 +5,7 @@ English | [简体中文](README.zh-CN.md)
 An unofficial Windows client for the **Sony LinkBuds Speaker (SRS-LS1)**. It talks to the speaker directly over Bluetooth
 RFCOMM/SPP using Sony's second-generation headphone protocol (v2), without the phone app.
 
-![Screenshot](docs/screenshot.png)
+![Screenshot](docs/screenshot.en.png)
 
 ## Features
 
