@@ -67,9 +67,9 @@ dotnet publish LinkBudsSpeakerClient.csproj -c Release -r win-x64 --self-contain
 
 `publish/` is excluded via `.gitignore`.
 
-Or let CI do it: every push to `main` triggers GitHub Actions, which builds and publishes a release tagged
-`v1.0.<run_number>` with `LinkBudsSpeaker-win-x64-*.zip` attached. Extract the zip and run `LinkBudsSpeaker.exe`
-(requires the .NET 8 Desktop Runtime).
+Or let CI do it: every push to `main` that changes code triggers GitHub Actions (docs-only commits are skipped),
+which builds and publishes a release tagged `v1.0.<run_number>` with `LinkBudsSpeaker-win-x64-*.zip` attached.
+Extract the zip and run `LinkBudsSpeaker.exe` (requires the .NET 8 Desktop Runtime).
 
 ## Protocol quick reference (measured on firmware 2190)
 

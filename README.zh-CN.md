@@ -64,7 +64,7 @@ dotnet publish LinkBudsSpeakerClient.csproj -c Release -r win-x64 --self-contain
 
 `publish/` 已在 `.gitignore` 中排除。
 
-也可以不本地构建：每次 push 到 `main`，GitHub Actions 会自动构建并发布 Release（版本号 `v1.0.<run_number>`），
+也可以不本地构建：每次 push 到 `main` 且包含代码改动时，GitHub Actions 会自动构建并发布 Release（版本号 `v1.0.<run_number>`，纯文档提交会跳过），
 附件是 `LinkBudsSpeaker-win-x64-*.zip`，解压后运行 `LinkBudsSpeaker.exe`（需要 .NET 8 Desktop Runtime）。
 
 ## 协议速查（实测，固件 2190）
